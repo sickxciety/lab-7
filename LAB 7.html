@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №7</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f0fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2a5298;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b0c4de;
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+        button {
+            background-color: #2a5298;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #1e3c72;
+        }
+        .success-message {
+            color: #28a745;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            border-radius: 8px;
+            display: none;
+        }
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Регистрация</h2>
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="name">Имя</label>
+                <input type="text" id="name" placeholder="Введите имя">
+                <div id="nameError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Введите email">
+                <div id="emailError" class="error-message"></div>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" placeholder="Введите пароль">
+                <div id="passwordError" class="error-message"></div>
+            </div>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        <div id="successMessage" class="success-message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const successMessageDiv = document.getElementById('successMessage');
+
+            function clearMessages() {
+                nameError.textContent = '';
+                emailError.textContent = '';
+                passwordError.textContent = '';
+                successMessageDiv.textContent = '';
+                successMessageDiv.classList.remove('show');
+            }
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                clearMessages();
+
+                const nameValue = nameInput.value.trim();
+                const emailValue = emailInput.value.trim();
+                const passwordValue = passwordInput.value.trim();
+                let hasError = false;
+
+                if (nameValue === '') {
+                    nameError.textContent = 'Имя не может быть пустым';
+                    hasError = true;
+                } else if (nameValue.length < 3) {
+                    nameError.textContent = 'Минимум 3 символа';
+                    hasError = true;
+                }
+
+                if (emailValue === '') {
+                    emailError.textContent = 'Email не может быть пустым';
+                    hasError = true;
+                } else if (!emailValue.includes('@')) {
+                    emailError.textContent = 'Должен содержать @';
+                    hasError = true;
+                }
+
+                if (passwordValue === '') {
+                    passwordError.textContent = 'Пароль не может быть пустым';
+                    hasError = true;
+                } else if (passwordValue.length < 6) {
+                    passwordError.textContent = 'Минимум 6 символов';
+                    hasError = true;
+                }
+
+                if (!hasError) {
+                    successMessageDiv.textContent = 'Регистрация успешна!';
+                    successMessageDiv.classList.add('show');
+                    form.reset();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
